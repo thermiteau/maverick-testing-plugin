@@ -1,4 +1,5 @@
 import { SideNavigation, type SideNavItem } from "./SideNavigation";
+import { SaveProgressButton } from "./SaveProgressButton";
 import { useFormData, type StepKey } from "../context/FormDataContext";
 
 type LabelBusterPage =
@@ -17,11 +18,13 @@ type LabelBusterPage =
 type LabelBusterSideNavProps = {
   page: LabelBusterPage;
   onNavigate: (page: LabelBusterPage) => void;
+  onSaveProgress?: () => void;
 };
 
 export const LabelBusterSideNav = ({
   page,
   onNavigate,
+  onSaveProgress,
 }: LabelBusterSideNavProps) => {
   const { progress } = useFormData();
   const stepLabel = (num: number, text: string) => (
@@ -144,11 +147,21 @@ export const LabelBusterSideNav = ({
     },
   ];
 
+  const saveDisabled = page === "home" || page === "terms";
+
   return (
-    <SideNavigation
-      title="Food labelling"
-      titleHref="https://www.qld.gov.au/health/staying-healthy/food-pantry/food-labelling"
-      items={navItems}
-    />
+    <>
+      <SideNavigation
+        title="Food labelling"
+        titleHref="https://www.qld.gov.au/health/staying-healthy/food-pantry/food-labelling"
+        items={navItems}
+      />
+      {onSaveProgress && (
+        <SaveProgressButton
+          disabled={saveDisabled}
+          onClick={onSaveProgress}
+        />
+      )}
+    </>
   );
 };

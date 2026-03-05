@@ -4,9 +4,10 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 type HomeProps = {
   onStart?: () => void;
+  onResume?: () => void;
 };
 
-export const Home = ({ onStart }: HomeProps) => {
+export const Home = ({ onStart, onResume }: HomeProps) => {
   return (
     <>
       <div>
@@ -192,7 +193,7 @@ export const Home = ({ onStart }: HomeProps) => {
         />
       </div>
 
-      <div className="mt-5">
+      <div className="mt-5 d-flex flex-column align-items-start gap-3">
         <a
           className="btn btn-primary"
           role="button"
@@ -204,6 +205,15 @@ export const Home = ({ onStart }: HomeProps) => {
         >
           <span className="btn-label-default">Start</span>
         </a>
+        {onResume && (
+          <button
+            type="button"
+            className="btn btn-link p-0"
+            onClick={onResume}
+          >
+            Resume a Saved Label
+          </button>
+        )}
       </div>
     </>
   );
