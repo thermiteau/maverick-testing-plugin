@@ -175,13 +175,16 @@ type FormDataContextValue = {
   startSession: () => void;
   completeStep: (step: StepKey) => void;
   resetProgress: () => void;
+  getSessionSnapshot: () => { formData: FormData; progress: ProgressData };
+  restoreSession: (formData: FormData, progress: ProgressData) => void;
 };
 
 const FormDataContext = createContext<FormDataContextValue | null>(null);
 const PROGRESS_STORAGE_KEY = "label-buster-progress";
 const FORM_DATA_STORAGE_KEY = "label-buster-form-data";
 
-const getDefaultProgress = (): ProgressData => ({
+// eslint-disable-next-line react-refresh/only-export-components
+export const getDefaultProgress = (): ProgressData => ({
   started: false,
   terms: false,
   about: false,
@@ -195,7 +198,8 @@ const getDefaultProgress = (): ProgressData => ({
   yourLabel: false,
 });
 
-const initialFormData: FormData = {
+// eslint-disable-next-line react-refresh/only-export-components
+export const initialFormData: FormData = {
   limitations: {
     serviceChoice: null,
     serviceChoiceSpecial: null,
@@ -462,6 +466,16 @@ export const FormDataProvider: React.FC<{ children: React.ReactNode }> = ({
     localStorage.removeItem(FORM_DATA_STORAGE_KEY);
   };
 
+  const getSessionSnapshot = () => ({ formData, progress });
+
+  const restoreSession = (
+    restoredFormData: FormData,
+    restoredProgress: ProgressData,
+  ) => {
+    setFormData({ ...initialFormData, ...restoredFormData });
+    setProgress({ ...getDefaultProgress(), ...restoredProgress });
+  };
+
   const value: FormDataContextValue = {
     formData,
     progress,
@@ -475,6 +489,8 @@ export const FormDataProvider: React.FC<{ children: React.ReactNode }> = ({
     startSession,
     completeStep,
     resetProgress,
+    getSessionSnapshot,
+    restoreSession,
   };
 
   return (
